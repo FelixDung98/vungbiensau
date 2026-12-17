@@ -1,0 +1,95 @@
+/* Vung Bien Sau - giao dien trang ho tro (tong bien xanh) */
+:root{
+  --sea1:#0b3d6b; --sea2:#0e7fb8; --sea3:#22c1d6;
+  --sand:#fff7e6; --card:#ffffff; --text:#13293d; --muted:#5b7186;
+  --accent:#0e7fb8; --gold:#f5a623; --line:#d7e9f5; --shadow:0 6px 18px rgba(11,61,107,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,#e6f6fd 0%,#f3fbff 40%,var(--sand) 100%);
+  min-height:100vh;
+}
+
+/* Dau trang: bien xanh + song */
+header{
+  position:relative; text-align:center; color:#fff;
+  padding:40px 16px 70px;
+  background:linear-gradient(160deg,var(--sea1) 0%,var(--sea2) 60%,var(--sea3) 100%);
+  overflow:hidden;
+}
+header::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:46px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'><path d='M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0Z' fill='%23e6f6fd'/></svg>") no-repeat;
+  background-size:100% 100%;
+}
+header .logo{font-size:44px; line-height:1; margin-bottom:6px; filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+header h1{margin:0; font-size:30px; letter-spacing:.3px; text-shadow:0 2px 6px rgba(0,0,0,.25)}
+header .sub{margin:6px 0 0; opacity:.92; font-size:15px}
+
+nav{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px; position:relative; z-index:1}
+nav a{
+  color:#fff; text-decoration:none; font-weight:600; font-size:15px;
+  padding:8px 18px; border-radius:999px;
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.45);
+  transition:background .2s,transform .2s;
+}
+nav a:hover{background:rgba(255,255,255,.28); transform:translateY(-1px)}
+nav a.on{background:var(--gold); border-color:var(--gold); color:#3a2500; box-shadow:0 4px 10px rgba(245,166,35,.45)}
+
+main{max-width:780px; margin:-28px auto 0; padding:0 16px 40px; position:relative}
+
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:16px;
+  padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow);
+}
+.card.intro{border-left:5px solid var(--sea3)}
+h2{
+  display:flex; align-items:center; gap:10px;
+  margin:0 0 10px; font-size:19px; color:var(--sea1);
+}
+h2 .ic{
+  flex:none; display:inline-flex; align-items:center; justify-content:center;
+  width:34px; height:34px; border-radius:10px; font-size:18px;
+  background:linear-gradient(135deg,#d9f3fb,#bfe6f7);
+}
+h3{margin:16px 0 4px; font-size:16px; color:var(--sea2)}
+p,li{margin:5px 0}
+ul{padding-left:20px}
+li::marker{color:var(--sea3)}
+b{color:#0b3d6b}
+a{color:var(--accent); font-weight:600}
+.note{
+  margin-top:10px; padding:10px 14px; border-radius:12px;
+  background:#fff4dc; border:1px solid #ffe0a3; color:#5a3d00;
+}
+.contact{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0}
+.contact a,.contact span{
+  display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+  padding:8px 14px; border-radius:999px; background:#e8f6fc; border:1px solid var(--line);
+  color:var(--sea1); font-weight:600;
+}
+.en{background:#f6fbfe}
+.en h2{color:var(--muted)}
+.en p{color:var(--muted); font-size:15px}
+
+footer{text-align:center; color:var(--muted); font-size:14px; padding:8px 16px 32px}
+footer span{display:block; font-size:20px; margin-bottom:4px}
+
+@media (max-width:520px){
+  header{padding:32px 12px 62px}
+  header h1{font-size:24px}
+  .card{padding:16px}
+}
+@media (prefers-color-scheme:dark){
+  :root{--card:#10263a; --text:#e3eef7; --muted:#9db4c8; --line:#21415c; --sand:#0a1a29}
+  body{background:linear-gradient(180deg,#0a2236 0%,#0a1a29 100%)}
+  header::after{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'><path d='M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0Z' fill='%230a2236'/></svg>") no-repeat; background-size:100% 100%}
+  h2{color:#8fd3f0} h3{color:#5fc4ea} b{color:#cfe9f8}
+  h2 .ic{background:linear-gradient(135deg,#143a55,#1b4f73)}
+  .note{background:#3a2c0c; border-color:#6b5114; color:#ffe2a6}
+  .contact a,.contact span{background:#143149; color:#cfe9f8}
+  .en{background:#0e2133}
+}
